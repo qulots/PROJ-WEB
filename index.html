@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCollege Online Portal</title>
+  <style>
+    /* === Base Styles === */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* === Sidebar === */
+    .sidebar {
+      width: 240px;
+      background-color: #1e3a8a;
+      color: #fff;
+      padding: 20px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .sidebar .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 1em;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar nav ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: block;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .sidebar nav ul li a:hover {
+      background-color: #3b82f6;
+    }
+
+    /* === Sidebar Mobile Toggle === */
+    #menuToggle {
+      display: none;
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      z-index: 999;
+      cursor: pointer;
+    }
+
+    /* === Main Content === */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      background-color: #fff;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .banner {
+      background-color: #3b82f6;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .banner button {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .banner button:hover {
+      background: #2563eb;
+    }
+
+    /* === Cards === */
+    .welcome-card,
+    .support-card,
+    .courses-list {
+      background-color: #f9fafb;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .course-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    /* === Table === */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    /* === Dark Mode === */
+    body.dark-mode {
+      background-color: #1a1a1a;
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .main-content {
+      background-color: #222;
+    }
+
+    body.dark-mode .banner {
+      background-color: #2563eb;
+    }
+
+    body.dark-mode .welcome-card,
+    body.dark-mode .support-card,
+    body.dark-mode .courses-list {
+      background-color: #2d2d2d;
+      color: #ddd;
+    }
+
+    body.dark-mode .course-card {
+      background-color: #333;
+      border-color: #444;
+    }
+
+    body.dark-mode table th {
+      background-color: #1e40af;
+    }
+
+    body.dark-mode table td {
+      background-color: #2d2d2d;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      #menuToggle {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        z-index: 998;
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      body.sidebar-open {
+        overflow: hidden;
+      }
+
+      .main-content {
+        padding-top: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="menuToggle">☰</button>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">MyCollege</div>
+      <nav>
+        <ul>
+          <li><a href="#" id="dashboardBtn">🏠 Dashboard</a></li>
+          <li><a href="#" id="coursesBtn">📚 Courses</a></li>
+          <li><a href="#" id="calendarBtn">📅 Calendar</a></li>
+          <li><a href="#" id="messagesBtn">✉️ Messages</a></li>
+          <li><a href="#" id="gradesBtn">📊 Grades</a></li>
+          <li><a href="#" id="supportBtn">🛠️ Support</a></li>
+        </ul>
+      </nav>
+      <button id="darkModeToggle">🌙 Dark Mode</button>
+    </aside>
+
+    <main class="main-content" id="contentArea">
+      <header class="banner">
+        <h1>Welcome to MyCollege Portal</h1>
+        <p>Select an option from the sidebar to get started.</p>
+      </header>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dark mode toggle
+      const toggleButton = document.getElementById('darkModeToggle');
+      if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+      }
+      toggleButton.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+      });
+
+      // Sidebar mobile toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.querySelector('.sidebar');
+
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+        document.body.classList.toggle('sidebar-open');
+      });
+
+      // Close sidebar when clicking outside
+      document.body.addEventListener('click', (e) => {
+        if (
+          sidebar.classList.contains('active') &&
+          !sidebar.contains(e.target) &&
+          !menuToggle.contains(e.target)
+        ) {
+          sidebar.classList.remove('active');
+          document.body.classList.remove('sidebar-open');
+        }
+      });
+
+      // Student data
+      const studentData = {
+        year: "Year 2 - Sophomore",
+        courses: [
+          { name: "Web Development", code: "WD101", description: "Learn HTML, CSS, and JavaScript basics." },
+          { name: "Data Structures", code: "DS102", description: "Explore arrays, lists, trees, and more." },
+          { name: "Computer Networks", code: "CN203", description: "Understand networking protocols and models." }
+        ],
+        calendarEvents: [
+          { date: "Oct 25, 2025", event: "Midterm Exam - Data Structures" },
+          { date: "Nov 10, 2025", event: "Project Presentation - Web Development" },
+          { date: "Dec 5, 2025", event: "Final Exams Begin" }
+        ],
+        messages: [
+          { from: "Professor Smith", subject: "Project Guidelines", date: "Oct 20, 2025" },
+          { from: "Registrar", subject: "Course Registration Open", date: "Oct 18, 2025" }
+        ],
+        grades: [
+          { course: "Web Development", grade: "A-" },
+          { course: "Data Structures", grade: "B+" },
+          { course: "Computer Networks", grade: "A" }
+        ],
+        supportContacts: [
+          { type: "Email", contact: "support@mycollege.edu" },
+          { type: "Phone", contact: "(123) 456-7890" },
+          { type: "Help Center", contact: "https://help.blackboard.com/Learn/Student/Ultra" }
+        ]
+      };
+
+      // Elements
+      const contentArea = document.getElementById('contentArea');
+      const coursesBtn = document.getElementById('coursesBtn');
+      const dashboardBtn = document.getElementById('dashboardBtn');
+      const calendarBtn = document.getElementById('calendarBtn');
+      const messagesBtn = document.getElementById('messagesBtn');
+      const gradesBtn = document.getElementById('gradesBtn');
+      const supportBtn = document.getElementById('supportBtn');
+
+      // Render functions
+      function renderCourses() {
+        return `
+          <header class="banner">
+            <h1>Your Courses</h1>
+            <p>${studentData.year}</p>
+          </header>
+          <section class="courses-list">
+            ${studentData.courses.map(course => `
+              <div class="course-card">
+                <h3>${course.name} (${course.code})</h3>
+                <p>${course.description}</p>
+              </div>
+            `).join('')}
+          </section>
+        `;
+      }
+
+      function renderCalendar() {
+        return `
+          <header class="banner">
+            <h1>Calendar</h1>
+          </header>
+          <section class="welcome-card">
+            <ul>
+              ${studentData.calendarEvents.map(event => `
+                <li><strong>${event.date}:</strong> ${event.event}</li>
+              `).join('')}
+            </ul>
+          </section>
+        `;
+      }
+
+      function renderMessages() {
+        return `
+          <header class="banner">
+            <h1>Messages</h1>
+          </header>
+          <section class="welcome-card">
+            <ul>
+              ${studentData.messages.map(msg => `
+                <li><strong>From:</strong> ${msg.from} | <strong>Subject:</strong> ${msg.subject} | <em>${msg.date}</em></li>
+              `).join('')}
+            </ul>
+          </section>
+        `;
+      }
+
+      function renderGrades() {
+        return `
+          <header class="banner">
+            <h1>Grades</h1>
+          </header>
+          <section class="welcome-card">
+            <table>
+              <thead>
+                <tr><th>Course</th><th>Grade</th></tr>
+              </thead>
+              <tbody>
+                ${studentData.grades.map(g => `
+                  <tr><td>${g.course}</td><td>${g.grade}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function renderSupport() {
+        return `
+          <header class="banner">
+            <h1>Support</h1>
+          </header>
+          <section class="support-card">
+            <ul>
+              ${studentData.supportContacts.map(c => {
+                if (c.type === "Help Center") {
+                  return `<li><strong>${c.type}:</strong> <a href="${c.contact}" target="_blank" rel="noopener noreferrer">${c.contact}</a></li>`;
+                } else if (c.type === "Email") {
+                  return `<li><strong>${c.type}:</strong> <a href="mailto:${c.contact}">${c.contact}</a></li>`;
+                } else {
+                  return `<li><strong>${c.type}:</strong> ${c.contact}</li>`;
+                }
+              }).join('')}
+            </ul>
+          </section>
+        `;
+      }
+
+      // Event Listeners
+      dashboardBtn.addEventListener('click', () => {
+        contentArea.innerHTML = `
+          <header class="banner">
+            <h1>Welcome Back!</h1>
+            <p>${studentData.year}</p>
+          </header>
+          <section class="welcome-card">
+            <p>Access your courses, check grades, and manage your learning from one place.</p>
+          </section>
+        `;
+      });
+
+      coursesBtn.addEventListener('click', () => contentArea.innerHTML = renderCourses());
+      calendarBtn.addEventListener('click', () => contentArea.innerHTML = renderCalendar());
+      messagesBtn.addEventListener('click', () => contentArea.innerHTML = renderMessages());
+      gradesBtn.addEventListener('click', () => contentArea.innerHTML = renderGrades());
+      supportBtn.addEventListener('click', () => contentArea.innerHTML = renderSupport());
+    });
+  </script>
+</body>
+</html>
